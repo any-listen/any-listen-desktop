@@ -200,7 +200,7 @@ jobs:
           foreach ($file in @('.\packages\shared\nodejs\music-metadata.ts', '.\packages\shared\nodejs\music.ts')) {
             (Get-Content -Path $file -Raw) -replace 'music-metadata/node', 'music-metadata' | Set-Content -Path $file
           }
-          
+          pnpm -F desktop install:deps
 
       - name: Build src code
         run: |
