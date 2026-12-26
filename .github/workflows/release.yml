@@ -32,8 +32,10 @@ jobs:
       id: check_tag
       run: |
         cd any-listen
-        latest_commit=$(git log -1 --format=%H)
-        tag=$(git tag --contains "$latest_commit" | grep '^desktop-' | head -n 1)
+        latest_commit=$(git rev-parse HEAD)
+        # 子模块是浅克隆，只会带上指向默认分支最新提交的 tag，这里显式拉取全部 tag
+        git fetch --tags --depth=1 origin
+        tag=$(git tag --points-at "$latest_commit" | grep '^desktop-' | head -n 1)
 
         if [ -z "$tag" ]; then
           echo "No matching desktop tag found for the latest commit."
